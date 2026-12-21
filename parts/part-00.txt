@@ -393,6 +393,77 @@
     background:#ffd93d; color:#7a4a00; font-size:14px; border-radius:999px; padding:0 8px; white-space:nowrap;
     border:2px solid #fff; }
 
+
+  /* ===== 설명서 ===== */
+  .guide-cta{ width:100%; margin-top:14px; border:none; cursor:pointer; font-family:inherit; color:#fff;
+    border-radius:28px; padding:15px 18px 13px; text-align:center;
+    background:linear-gradient(180deg,#a78bfa,var(--purple));
+    box-shadow:0 7px 0 #5b3df0, var(--shadow); }
+  .guide-cta:active{ transform:translateY(5px); box-shadow:0 2px 0 #5b3df0, var(--shadow); }
+  .guide-cta b{ display:block; font-size:clamp(25px,5.6vw,32px); font-weight:400; line-height:1.15; }
+  .guide-cta span{ display:block; font-size:17px; opacity:.92; margin-top:2px; }
+  .guide-head{ background:var(--panel); border-radius:34px; box-shadow:var(--shadow);
+    padding:20px 18px 18px; text-align:center; }
+  .guide-head h2{ margin:0; font-size:clamp(30px,7vw,42px); font-weight:400; color:var(--ink); }
+  .guide-head .guide-sub{ margin:4px 0 0; font-size:19px; color:var(--ink-soft); }
+  .guide-steps{ display:flex; flex-direction:column; gap:12px; margin-top:16px; text-align:left; }
+  .guide-step{ display:flex; gap:13px; align-items:flex-start; background:#f2f8ff;
+    border-radius:24px; padding:14px 16px; }
+  .guide-step .step-num{ flex:none; width:46px; height:46px; border-radius:50%; color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:25px;
+    font-family:"Baloo 2","Jua",sans-serif; font-weight:800; border:3px solid #fff;
+    box-shadow:0 4px 0 rgba(20,60,140,.25), inset 0 -5px 0 rgba(0,0,0,.16); }
+  .guide-step h3{ margin:2px 0 3px; font-size:23px; font-weight:400; color:var(--ink); }
+  .guide-step p{ margin:0; font-size:18px; line-height:1.45; color:#33407c; }
+  .guide-btns{ display:flex; flex-wrap:wrap; gap:9px; justify-content:center; margin-top:16px; }
+  .guide-btns .mock{ display:inline-flex; align-items:center; gap:6px; background:#fff; color:var(--ink);
+    border-radius:999px; padding:9px 16px; font-size:18px; box-shadow:0 4px 0 rgba(20,60,140,.18); }
+  .guide-btns .mock small{ color:var(--ink-soft); font-size:15px; }
+  .guide-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:16px; margin-top:16px; }
+  .guide-card{ background:var(--panel); border-radius:30px; box-shadow:var(--shadow);
+    overflow:hidden; display:flex; flex-direction:column; }
+  .guide-pic{ position:relative; min-height:168px; padding:36px 10px 14px;
+    display:flex; align-items:flex-end; justify-content:center; gap:clamp(6px,3vw,20px);
+    flex-wrap:wrap; overflow:hidden; }
+  .guide-pic .char{ --cell:27px; pointer-events:none; }
+  .guide-pic .char.small{ --cell:19px; }
+  .guide-pic .char.tiny{ --cell:16px; }
+  .guide-pic .g-emoji{ font-size:74px; line-height:1.05; }
+  .guide-pic .g-emoji.mid{ font-size:54px; }
+  .guide-pic .g-sign{ font-family:"Baloo 2",sans-serif; font-weight:800; font-size:44px;
+    color:var(--ink); align-self:center; }
+  .guide-pic .g-cube{ width:52px; height:52px; border-radius:15px; color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family:"Baloo 2",sans-serif; font-weight:800; font-size:29px;
+    box-shadow:inset 0 -7px 0 rgba(0,0,0,.16), inset 4px 5px 8px rgba(255,255,255,.5), 0 5px 8px rgba(20,60,140,.22); }
+  .guide-pic .g-dash{ font-family:"Baloo 2",sans-serif; font-weight:800; font-size:118px; line-height:.95;
+    color:rgba(56,189,248,.16); -webkit-text-stroke:3px #38bdf8; }
+  .guide-pic .g-q{ width:74px; height:74px; border-radius:50%; background:#fff; color:#ec4899;
+    display:flex; align-items:center; justify-content:center; align-self:center;
+    font-family:"Baloo 2",sans-serif; font-weight:800; font-size:46px;
+    box-shadow:0 6px 0 rgba(20,60,140,.2); }
+  .guide-pic .g-dots{ display:flex; gap:7px; align-self:center; }
+  .guide-pic .g-dots i{ width:26px; height:26px; border-radius:50%; border:3px solid #fff;
+    box-shadow:0 3px 5px rgba(20,60,140,.25); }
+  .guide-body{ padding:14px 18px 18px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .guide-body h3{ margin:0; font-size:27px; font-weight:400; color:var(--ink); }
+  .guide-body h3 .lv{ font-size:15px; color:#fff; border-radius:999px; padding:3px 11px;
+    vertical-align:4px; margin-left:7px; white-space:nowrap; }
+  .guide-body p{ margin:0; font-size:19px; line-height:1.5; color:#33407c; }
+  .guide-body .tap-line{ background:#fff7d6; border-radius:18px; padding:10px 14px;
+    font-size:18px; line-height:1.45; color:#7a4a00; }
+  .guide-body .go-btn{ margin-top:auto; align-self:flex-start; border:none; cursor:pointer;
+    font-family:inherit; color:#fff; font-size:20px; border-radius:999px; padding:11px 24px;
+    box-shadow:0 5px 0 rgba(20,60,140,.3), var(--shadow); }
+  .guide-body .go-btn:active{ transform:translateY(3px); }
+  .guide-back-row{ display:flex; justify-content:center; margin-top:18px; }
+  @media (min-width:700px){
+    .guide-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .guide-pic{ min-height:190px; }
+    .guide-pic .char{ --cell:32px; }
+    .guide-pic .char.small{ --cell:22px; }
+    .guide-pic .char.tiny{ --cell:19px; }
+  }
   .version{ text-align:right; margin-top:14px; font-size:14px; color:#14508a; opacity:.85; }
   #confetti{ position:fixed; inset:0; z-index:50; pointer-events:none; }
   .float-note{ position:fixed; z-index:40; pointer-events:none; font-family:"Baloo 2",sans-serif; font-weight:800;
@@ -508,9 +579,54 @@
       <div class="sub">하루야, 길을 따라 놀면서 별을 모아봐 ★</div>
       <div class="hero-lineup" id="heroLineup"></div>
     </div>
+    <button class="guide-cta" id="guideBtn" aria-label="설명서 열기">
+      <b>📖 설명서 보기</b>
+      <span>처음이면 여기를 눌러보세요 · 놀이마다 그림으로 설명해요</span>
+    </button>
     <div class="map-wrap">
       <p class="map-title">🗺️ 놀이 지도</p>
       <div id="mapLevels"></div>
+    </div>
+  </section>
+
+  <!-- 설명서 -->
+  <section class="panel" id="panel-guide">
+    <div class="guide-head">
+      <h2>📖 설명서</h2>
+      <p class="guide-sub">하루와 함께 숫자 나라를 여행하는 방법이에요</p>
+      <div class="guide-steps">
+        <div class="guide-step">
+          <span class="step-num" style="background:#f43f4e">1</span>
+          <div>
+            <h3>레벨 1부터 시작해요</h3>
+            <p>지도에서 동그란 버튼을 누르면 놀이방으로 들어가요. 처음엔 <b>레벨 1</b>의 「친구들 만나기」와 「세어보기」부터, 그다음 레벨 2, 레벨 3 순서로 놀면 돼요. 순서를 꼭 지킬 필요는 없어요.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <span class="step-num" style="background:#ff8a2a">2</span>
+          <div>
+            <h3>별 ★ 을 모아요</h3>
+            <p>놀이를 마치면 별을 1개 받아요. 맨 위 ★ 숫자와 지도 버튼 위의 별로 확인할 수 있어요. 모은 별로는 「집 꾸미기」에서 파티 모자(★2), 꽃(★4), 왕관(★6), 유니콘 뿔(★9)이 열려요. 앱을 새로 열면 별은 0부터 다시 시작해요.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <span class="step-num" style="background:#2fbf5a">3</span>
+          <div>
+            <h3>맨 위 버튼들</h3>
+            <p>어디서든 맨 위 버튼으로 돌아오거나 크기와 소리를 바꿀 수 있어요. 폰을 펼치면 화면이 커지면서 친구들도 커져요.</p>
+          </div>
+        </div>
+      </div>
+      <div class="guide-btns">
+        <span class="mock">🏠 지도 <small>처음 화면으로</small></span>
+        <span class="mock">★ 0 <small>모은 별 개수</small></span>
+        <span class="mock">⛶ 크게 / 작게 <small>친구 크기 바꾸기</small></span>
+        <span class="mock">🔊 <small>소리 켜기·끄기</small></span>
+      </div>
+    </div>
+    <div class="guide-grid" id="guideGrid"></div>
+    <div class="guide-back-row">
+      <button class="big-btn green" id="guideBack">← 지도로 돌아가기</button>
     </div>
   </section>
 
@@ -705,7 +821,7 @@
     </div>
   </section>
 
-  <div class="version">v2.1</div>
+  <div class="version">v2.2</div>
 </div>
 
 <script>
@@ -953,6 +1069,80 @@ var LEVELS = [
   });
 })();
 
+
+/* ===== 설명서 ===== */
+var GUIDE = [
+  { mode:"friends", lv:"레벨 1", color:"#f43f4e", title:"친구들 만나기",
+    pic:'<span class="g-char" data-n="3"></span><span class="g-char" data-n="5"></span><span class="g-emoji mid">👆</span>',
+    desc:"1부터 10까지 블록 친구들을 만나요. 친구를 누르면 점프하면서 숫자를 말해줘요.",
+    tap:"아래 친구 카드로 고르고, 큰 친구를 눌러 인사해요. 「모양 바꾸기!」를 누르면 탑·기차·네모 모양으로 바뀌어도 개수는 그대로예요." },
+  { mode:"count", lv:"레벨 1", color:"#ff8a2a", title:"세어보기",
+    pic:'<span class="g-cube" style="background:#ff8a2a">1</span><span class="g-cube" style="background:#ff8a2a">2</span><span class="g-cube" style="background:#ff8a2a">3</span><span class="g-cube" style="background:#ff8a2a">4</span><span class="g-cube" style="background:#ff8a2a">5</span>',
+    desc:"블록을 하나씩 눌러 하나, 둘, 셋… 세어봐요. 다 세면 별을 받아요.",
+    tap:"블록을 하나씩 눌러요. 아래 숫자 버튼으로 개수를 고르고, 「아무거나!」를 누르면 개수가 저절로 바뀌어요." },
+  { mode:"write", lv:"레벨 1", color:"#e09c00", title:"숫자 쓰기",
+    pic:'<span class="g-dash">5</span><span class="g-emoji mid">✏️</span>',
+    desc:"점선으로 된 큰 숫자를 손가락으로 따라 그려요.",
+    tap:"점선을 따라 긋고, 다 그리면 「다 썼어!」를 눌러요. 아래 숫자 버튼으로 다른 숫자도 써볼 수 있어요." },
+  { mode:"flash", lv:"레벨 1", color:"#2fbf5a", title:"한눈에 맞추기",
+    pic:'<span class="g-emoji mid">🍎</span><span class="g-emoji mid">🍎</span><span class="g-emoji mid">🍎</span><span class="g-emoji mid">👀</span>',
+    desc:"그림을 잠깐 보여주고 커튼이 닫혀요. 몇 개였는지 기억해서 맞춰요. 처음엔 1~5개부터 나와요.",
+    tap:"아래 숫자 버튼 중 하나를 골라요. 어려우면 「다시 보기」를 눌러 한 번 더 봐요." },
+  { mode:"merge", lv:"레벨 2", color:"#2f7df6", title:"합치기",
+    pic:'<span class="g-char" data-n="2" data-size="tiny"></span><span class="g-sign">+</span><span class="g-char" data-n="3" data-size="tiny"></span><span class="g-sign">=</span><span class="g-char" data-n="5" data-size="tiny"></span>',
+    desc:"두 친구가 합쳐져 새 숫자가 돼요. 2+3=5처럼 더하기를 눈으로 볼 수 있어요.",
+    tap:"+ − 버튼으로 친구를 바꾸고 「합치기!」를 눌러요. 「새 친구들」을 누르면 다른 조합이 나와요." },
+  { mode:"shop", lv:"레벨 2", color:"#8b5cf6", title:"가게 놀이",
+    pic:'<span class="g-char" data-n="3" data-size="small"></span><span class="g-emoji">🧺</span><span class="g-emoji mid">🍎🍎🍎</span>',
+    desc:"손님 친구가 사과 몇 개 달라고 해요. 말한 숫자만큼 바구니에 담아줘요.",
+    tap:"선반의 과일을 눌러 담고, 바구니 속 과일을 누르면 하나 빠져요. 다 담으면 「다 담았어!」를 눌러요." },
+  { mode:"quiz", lv:"레벨 2", color:"#ec4899", title:"퀴즈쇼",
+    pic:'<span class="g-char" data-n="6" data-size="small"></span><span class="g-q">?</span><span class="g-emoji mid">🎤</span>',
+    desc:"진행자 육이 문제를 내요. 블록 개수 맞추기, 더 큰 친구 고르기, 숫자 친구 찾기가 번갈아 나와요.",
+    tap:"아래 답 버튼 중 하나를 골라요. 「다음 문제」를 누르면 새 문제가 나와요." },
+  { mode:"hide", lv:"레벨 2", color:"#16a34a", title:"숨바꼭질",
+    pic:'<span class="g-emoji">🌳</span><span class="g-char" data-n="5" data-size="small"></span><span class="g-emoji mid">🌿</span>',
+    desc:"색 힌트를 듣고 꼭꼭 숨은 친구를 찾아요. 두 번 틀리면 반짝이는 힌트가 나와요.",
+    tap:"나무·집·상자 같은 숨은 곳 그림을 눌러봐요. 숨은 친구 색 블록이 삐죽 보이는 곳이 정답이에요." },
+  { mode:"song", lv:"레벨 3", color:"#7c5cff", title:"숫자 노래",
+    pic:'<span class="g-char" data-n="1" data-size="small"></span><span class="g-char" data-n="2" data-size="small"></span><span class="g-char" data-n="3" data-size="small"></span><span class="g-char" data-n="4" data-size="small"></span><span class="g-char" data-n="5" data-size="small"></span><span class="g-sign">♪</span>',
+    desc:"1부터 10까지 친구들이 차례로 뛰면서 노래해요. 열까지 다 부르면 별을 받아요.",
+    tap:"「♪ 노래 부르기」를 눌러요. 친구를 직접 눌러도 그 숫자 소리가 나요." },
+  { mode:"draw", lv:"레벨 3", color:"#ff5d8f", title:"그림 그리기",
+    pic:'<span class="g-emoji">🎨</span><span class="g-sign" style="color:#ffc61a">★</span><span class="g-sign" style="color:#ff5d8f">♥</span><span class="g-dots"><i style="background:#f43f4e"></i><i style="background:#ffc61a"></i><i style="background:#2fbf5a"></i><i style="background:#2f7df6"></i></span>',
+    desc:"색연필로 마음대로 그리고 스탬프도 찍어요. 그린 그림은 저장할 수 있어요.",
+    tap:"색 동그라미를 고르고 손가락으로 그려요. 「★ 스탬프」는 누를 때마다 모양이 바뀌고, 화면을 누르면 찍혀요." },
+  { mode:"house", lv:"레벨 3", color:"#f59e0b", title:"집 꾸미기",
+    pic:'<span class="g-emoji">🏠</span><span class="g-char" data-n="5" data-size="small"></span><span class="g-emoji mid">👑</span>',
+    desc:"별을 모으면 모자가 열려요. 친구에게 모자를 씌우고 집 색깔과 나무·무지개도 꾸며요.",
+    tap:"숫자 버튼으로 친구를 고르고, 모자·집 색깔·꾸미기 버튼을 눌러요. 잠긴 모자는 별을 더 모으면 열려요." }
+];
+(function buildGuide(){
+  var grid = $("guideGrid");
+  GUIDE.forEach(function(g){
+    var card = document.createElement("article");
+    card.className = "guide-card";
+    card.innerHTML =
+      '<div class="guide-pic" style="background:linear-gradient(180deg,#eaf7ff,' + shade(g.color,.78) + ')">' + g.pic + '</div>' +
+      '<div class="guide-body"><h3>' + g.title +
+      '<span class="lv" style="background:' + g.color + '">' + g.lv + '</span></h3>' +
+      '<p>' + g.desc + '</p>' +
+      '<div class="tap-line">👆 하루가 누를 것: ' + g.tap + '</div>' +
+      '<button type="button" class="go-btn" style="background:linear-gradient(180deg,' + shade(g.color,.25) + ',' + g.color + ')">▶ 바로 놀기</button></div>';
+    card.querySelectorAll(".g-char").forEach(function(ph){
+      var ch = makeChar(+ph.dataset.n);
+      if(ph.dataset.size) ch.classList.add(ph.dataset.size);
+      ph.replaceWith(ch);
+    });
+    card.querySelector(".go-btn").addEventListener("click", function(){
+      popSound(); showView(g.mode);
+    });
+    grid.appendChild(card);
+  });
+  $("guideBtn").addEventListener("click", function(){ popSound(); showView("guide"); });
+  $("guideBack").addEventListener("click", function(){ popSound(); showView("home"); });
+})();
+
 /* navigation */
 var currentView = "home", started = {};
 var INTRO = {
@@ -962,6 +1152,7 @@ var INTRO = {
   merge:"두 친구를 합쳐보자!", shop:"가게 놀이 시작! 손님이 왔어!",
   quiz:"퀴즈쇼 시작!", hide:"꼭꼭 숨어라!",
   song:"숫자 노래를 불러볼까?", draw:"마음대로 그려봐!",
+  guide:"설명서야! 그림을 보면서 읽어봐!",
   house:"집을 꾸며보자!"
 };
 function showView(mode){
