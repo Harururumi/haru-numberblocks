@@ -1,7 +1,7 @@
-// 넘버블록스 놀이 오프라인 캐시 (v2.0 본체는 그대로, 불러오기 파일만 저장)
-const CACHE = 'haru-numberblocks-v2.0-offline1';
+// 넘버블록스 놀이 오프라인 캐시 (v2.1 본체는 그대로, 불러오기 파일만 저장)
+const CACHE = 'haru-numberblocks-v2.1-offline1';
 const PARTS = Array.from({length: 1}, (_, i) =>
-  'parts/part-' + String(i).padStart(2, '0') + '.txt?v=2.0');
+  'parts/part-' + String(i).padStart(2, '0') + '.txt?v=2.1');
 const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', ...PARTS];
 
 self.addEventListener('install', (event) => {
