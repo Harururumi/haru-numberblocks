@@ -19,11 +19,12 @@
     background:linear-gradient(180deg,#19a7ff 0%,#54c8ff 34%,#a8ecff 62%,#d9ffd9 100%);
     /* 좌우 패딩은 항상 대칭: 한쪽 safe-area inset(힌지 등)이 커도 화면이 쏠리지 않게 상한을 둔다 */
     --side-pad:clamp(14px, max(env(safe-area-inset-left,0px), env(safe-area-inset-right,0px)), 20px);
-    padding:10px var(--side-pad) calc(20px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    /* 위쪽은 폰 상태 표시(시간·배터리)가 겹치는 자리라 넉넉히 비워 둔다 */
+    padding:calc(clamp(30px,7vw,46px) + env(safe-area-inset-top,0px)) var(--side-pad) calc(20px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     user-select:none; -webkit-user-select:none; touch-action:manipulation;
   }
   .scenery{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
-  .sun{ position:absolute; top:16px; right:20px; width:78px; height:78px; border-radius:50%;
+  .sun{ position:absolute; top:20px; right:clamp(118px,27vw,320px); width:66px; height:66px; border-radius:50%;
     background:radial-gradient(circle at 35% 32%, #fff7c4, var(--sun) 62%, #ffb52e);
     box-shadow:0 0 0 14px rgba(255,217,61,.30), 0 0 46px rgba(255,197,46,.8);
     animation:sunspin 14s ease-in-out infinite alternate; }
@@ -59,10 +60,36 @@
   .icon-btn:active{ transform:scale(.93); }
   .icon-btn svg{ width:24px;height:24px; }
   .icon-btn.home-on{ background:linear-gradient(180deg,#ffd93d,#ffb52e); color:#7a4a00; }
-  .star-pill{ flex:none; display:inline-flex; align-items:center; gap:5px; background:linear-gradient(180deg,#fff3b0,#ffd93d);
-    border-radius:999px; padding:10px 16px; font-size:20px; color:#7a4a00;
+  /* 오른쪽 위는 버튼 없이 블록 계단 장식만 — 폰 상태 표시가 겹쳐도 가려질 게 없다 */
+  .top-deco{ flex:none; display:flex; align-items:flex-end; gap:5px; margin-right:clamp(54px,15vw,100px); }
+  .top-deco i{ display:flex; align-items:center; justify-content:center; color:#fff; font-style:normal;
+    font-family:"Baloo 2","Jua",sans-serif; font-weight:800; border-radius:9px;
+    box-shadow:inset 0 -5px 0 rgba(0,0,0,.16), inset 3px 4px 6px rgba(255,255,255,.5), 0 5px 8px rgba(20,60,140,.25); }
+  .top-deco i:nth-child(1){ width:30px; height:30px; font-size:19px; background:linear-gradient(145deg,#ff8a96,#f43f4e 55%,#c81e2e); transform:rotate(-5deg); }
+  .top-deco i:nth-child(2){ width:36px; height:36px; font-size:22px; background:linear-gradient(145deg,#ffc46b,#ff8a2a 55%,#e56a0a); transform:rotate(3deg); }
+  .top-deco i:nth-child(3){ width:43px; height:43px; font-size:26px; background:linear-gradient(145deg,#ffe066,#ffc61a 55%,#e5a400); transform:rotate(-3deg); }
+  /* 지도 아래 놀이 바: 별 주머니와 동그란 칩들. 조작은 왼쪽에 모아 오른쪽 위 표시와 겹치지 않는다 */
+  .play-bar{ display:flex; align-items:flex-start; gap:clamp(8px,2.6vw,18px); margin-top:12px;
+    background:rgba(255,255,255,.55); border:2px dashed rgba(255,255,255,.95); border-radius:26px;
+    padding:10px 14px 12px; min-height:94px; box-shadow:var(--shadow); }
+  .star-jar{ flex:none; display:flex; flex-direction:column; align-items:center; gap:1px; }
+  .star-jar .jar{ display:inline-flex; align-items:center; gap:4px; min-height:48px;
+    background:linear-gradient(180deg,#fff3b0,#ffd93d); border:3px solid #fff;
+    border-radius:14px 14px 20px 20px; padding:2px 14px; font-size:22px; color:#7a4a00;
     box-shadow:0 5px 0 #d99a06, var(--shadow); white-space:nowrap; }
-  .star-pill .st{ color:#ff9d00; font-size:23px; text-shadow:0 2px 0 rgba(255,255,255,.7); }
+  .star-jar .st{ color:#ff9d00; font-size:24px; text-shadow:0 2px 0 rgba(255,255,255,.7); }
+  .chip-btn{ flex:none; border:none; background:none; cursor:pointer; font-family:inherit; padding:0;
+    display:flex; flex-direction:column; align-items:center; gap:1px; }
+  .chip-btn .chip-ico{ width:48px; height:48px; border-radius:50%; background:var(--panel); color:var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 5px 0 rgba(20,60,140,.25), var(--shadow); }
+  .chip-btn .chip-ico svg{ width:24px; height:24px; }
+  .chip-btn:active .chip-ico{ transform:scale(.9); }
+  .chip-btn .chip-label, .star-jar .jar-label{ font-size:13px; line-height:1.1; color:#14508a; white-space:nowrap; }
+  .chip-btn.off .chip-ico{ filter:grayscale(.8); opacity:.65; }
+  .play-trail{ flex:1 1 auto; min-width:0; height:14px; margin-top:20px; margin-right:clamp(40px,12vw,84px);
+    background-image:radial-gradient(circle, rgba(255,255,255,.95) 4.5px, rgba(255,255,255,0) 5.5px);
+    background-size:26px 14px; background-repeat:repeat-x; background-position:left center; }
 
   section.panel{ display:none; margin-top:14px; width:100%; min-width:0; }
   section.panel.on{ display:block; animation:panelin .3s ease; }
@@ -507,7 +534,12 @@
   @media (max-width:560px){
     .icon-btn{ min-width:46px; min-height:46px; padding:0 10px; font-size:14px; }
     .icon-btn svg{ width:20px;height:20px; }
-    .star-pill{ padding:8px 12px; font-size:17px; }
+    .star-jar .jar{ min-height:44px; padding:2px 11px; font-size:19px; }
+    .chip-btn .chip-ico{ width:44px; height:44px; }
+    .top-deco{ gap:4px; }
+    .top-deco i:nth-child(1){ width:25px; height:25px; font-size:16px; }
+    .top-deco i:nth-child(2){ width:30px; height:30px; font-size:18px; }
+    .top-deco i:nth-child(3){ width:36px; height:36px; font-size:21px; }
     .node{ width:94%; gap:9px; } .node .disc{ width:80px; height:80px; font-size:37px; }
     .node .node-label{ padding:7px 13px; } .node .node-label b{ font-size:21px; }
     .node .node-label span{ font-size:14px; }
@@ -535,7 +567,8 @@
   }
   @media (max-width:380px){
     .icon-btn{ padding:0 8px; font-size:13px; }
-    .star-pill{ padding:7px 10px; font-size:16px; }
+    .play-bar{ gap:7px; padding:7px 10px; }
+    .play-trail{ display:none; }
     .stepper button{ width:36px; height:36px; }
     .stepper .sval{ font-size:22px; min-width:24px; }
     .node .disc{ width:72px; height:72px; font-size:33px; }
@@ -562,14 +595,27 @@
     </button>
     <div class="logo"><span class="mini"><i style="background:#f43f4e"></i><i style="background:#ff8a2a"></i><i style="background:#ffc61a"></i><i style="background:#2fbf5a"></i><i style="background:#2f7df6"></i></span>넘버블록스 놀이</div>
     <div class="spacer"></div>
-    <div class="star-pill" aria-label="모은 별"><span class="st">★</span><span id="totalStars">0</span></div>
-    <button class="icon-btn" id="bigBtn" aria-label="크게 보기">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
-      <span id="bigLabel">크게</span>
+    <div class="top-deco" aria-hidden="true"><i>1</i><i>2</i><i>3</i></div>
+  </div>
+
+  <div class="play-bar">
+    <div class="star-jar" aria-label="모은 별">
+      <span class="jar"><span class="st">★</span><span id="totalStars">0</span></span>
+      <span class="jar-label">모은 별</span>
+    </div>
+    <button class="chip-btn" id="bigBtn" aria-label="크게 보기" aria-pressed="false">
+      <span class="chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span>
+      <span class="chip-label" id="bigLabel">크게</span>
     </button>
-    <button class="icon-btn" id="soundBtn" aria-label="소리 켜기 끄기">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path id="soundWaves" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <button class="chip-btn" id="soundBtn" aria-label="소리 켜기 끄기" aria-pressed="true">
+      <span class="chip-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path id="soundWaves" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+      <span class="chip-label">소리</span>
     </button>
+    <button class="chip-btn" id="guideBtnTop" aria-label="설명서 열기">
+      <span class="chip-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.5-1.6-4-2.4-7-2.4v14c3 0 5.5.8 7 2.4 1.5-1.6 4-2.4 7-2.4v-14c-3 0-5.5.8-7 2.4z"/><path d="M12 6v14"/></svg></span>
+      <span class="chip-label">설명서</span>
+    </button>
+    <div class="play-trail" aria-hidden="true"></div>
   </div>
 
   <!-- 홈: 학습 여정 지도 -->
@@ -606,22 +652,23 @@
           <span class="step-num" style="background:#ff8a2a">2</span>
           <div>
             <h3>별 ★ 을 모아요</h3>
-            <p>놀이를 마치면 별을 1개 받아요. 맨 위 ★ 숫자와 지도 버튼 위의 별로 확인할 수 있어요. 모은 별로는 「집 꾸미기」에서 파티 모자(★2), 꽃(★4), 왕관(★6), 유니콘 뿔(★9)이 열려요. 앱을 새로 열면 별은 0부터 다시 시작해요.</p>
+            <p>놀이를 마치면 별을 1개 받아요. 놀이 바 별 주머니의 ★ 숫자와 지도 버튼 위의 별로 확인할 수 있어요. 모은 별로는 「집 꾸미기」에서 파티 모자(★2), 꽃(★4), 왕관(★6), 유니콘 뿔(★9)이 열려요. 앱을 새로 열면 별은 0부터 다시 시작해요.</p>
           </div>
         </div>
         <div class="guide-step">
           <span class="step-num" style="background:#2fbf5a">3</span>
           <div>
-            <h3>맨 위 버튼들</h3>
-            <p>어디서든 맨 위 버튼으로 돌아오거나 크기와 소리를 바꿀 수 있어요. 폰을 펼치면 화면이 커지면서 친구들도 커져요.</p>
+            <h3>지도 아래 놀이 바</h3>
+            <p>어디서든 맨 위 왼쪽 🏠 지도로 처음 화면에 돌아올 수 있어요. 그 아래 놀이 바에서는 모은 별을 확인하고, 동그란 칩으로 크기와 소리를 바꾸거나 설명서를 열 수 있어요. 폰을 펼치면 화면이 커지면서 친구들도 커져요.</p>
           </div>
         </div>
       </div>
       <div class="guide-btns">
-        <span class="mock">🏠 지도 <small>처음 화면으로</small></span>
-        <span class="mock">★ 0 <small>모은 별 개수</small></span>
+        <span class="mock">🏠 지도 <small>맨 위 왼쪽, 처음 화면으로</small></span>
+        <span class="mock">★ 0 <small>놀이 바 별 주머니</small></span>
         <span class="mock">⛶ 크게 / 작게 <small>친구 크기 바꾸기</small></span>
-        <span class="mock">🔊 <small>소리 켜기·끄기</small></span>
+        <span class="mock">🔊 소리 <small>켜기·끄기</small></span>
+        <span class="mock">📖 설명서 <small>그림 설명 열기</small></span>
       </div>
     </div>
     <div class="guide-grid" id="guideGrid"></div>
@@ -821,7 +868,7 @@
     </div>
   </section>
 
-  <div class="version">v2.2</div>
+  <div class="version">v2.3</div>
 </div>
 
 <script>
@@ -1140,6 +1187,7 @@ var GUIDE = [
     grid.appendChild(card);
   });
   $("guideBtn").addEventListener("click", function(){ popSound(); showView("guide"); });
+  $("guideBtnTop").addEventListener("click", function(){ popSound(); showView("guide"); });
   $("guideBack").addEventListener("click", function(){ popSound(); showView("home"); });
 })();
 
@@ -1957,12 +2005,16 @@ function refreshHats(){
 $("bigBtn").addEventListener("click", function(){
   var big = document.body.classList.toggle("big");
   $("bigLabel").textContent = big ? "작게" : "크게";
+  $("bigBtn").setAttribute("aria-pressed", big ? "true" : "false");
+  $("bigBtn").setAttribute("aria-label", big ? "작게 보기" : "크게 보기");
   boingSound();
   speak(big ? "크게!" : "작게!");
 });
 $("soundBtn").addEventListener("click", function(){
   soundOn = !soundOn;
   $("soundWaves").style.opacity = soundOn ? "1" : ".15";
+  $("soundBtn").classList.toggle("off", !soundOn);
+  $("soundBtn").setAttribute("aria-pressed", soundOn ? "true" : "false");
   if(soundOn){ popSound(); speak("소리 켰어!"); }
   else if("speechSynthesis" in window) window.speechSynthesis.cancel();
 });
